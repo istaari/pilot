@@ -32,15 +32,15 @@ Each task has a number, a list of prerequisites, and a verification step. Start 
 
 #### Set up the workspace
 
-- [ ] **Task 1** Declare the Bun workspaces and pin Bun and the dependencies.
+- [x] **Task 1** Declare the Bun workspaces and pin Bun and the dependencies.
   - **Depends on** None.
   - **Verify** that a clean install creates links between the packages.
 
-- [ ] **Task 2** Configure strict TypeScript and explicit package exports.
+- [x] **Task 2** Configure strict TypeScript and explicit package exports.
   - **Depends on** Task 1.
   - **Verify** that a workspace can import each public entry point and pass type checking.
 
-- [ ] **Task 3** Configure Prettier, type-aware ESLint, and Bun tests.
+- [x] **Task 3** Configure Prettier, type-aware ESLint, and Bun tests.
   - **Depends on** Task 2.
   - **Verify** that `bun run check` runs formatting, lint, type checking, and tests.
 

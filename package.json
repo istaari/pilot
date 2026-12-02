@@ -1,0 +1,25 @@
+{
+  "name": "pilot",
+  "private": true,
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "format": "bun --bun prettier --write \"**/*.{ts,js,mjs,cjs,json,jsonc}\"",
+    "format:check": "bun --bun prettier --check \"**/*.{ts,js,mjs,cjs,json,jsonc}\"",
+    "lint": "bun --bun eslint . --max-warnings 0",
+    "typecheck": "bun --bun tsc",
+    "test": "bun test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/bun": "1.4.4",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

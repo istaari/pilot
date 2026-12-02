@@ -1,0 +1,15 @@
+{
+  "name": "@pilot/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pilot/agent-runtime": "workspace:*",
+    "@pilot/coding-agent": "workspace:*",
+    "@pilot/orchestrator": "workspace:*",
+    "@pilot/providers": "workspace:*"
+  }
+}
