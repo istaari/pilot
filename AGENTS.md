@@ -1,16 +1,35 @@
-
 # Software Engineering Guidelines
 
 Prioritize correctness, security, and accessibility. Keep the code clear and maintainable.
 
-## Architecture and implementation plans
+## Architecture and design documents
 
-Write architecture documents and implementation plans in **ASD-STE100 Simplified Technical English**.
+Write architecture documents, design documents, and implementation plans in **ASD-STE100 Simplified Technical English**.
 
 ### Software architecture
 
 - Use arc42 to structure the architecture document. [arc42 template](https://arc42.org/overview/)
+- Save the architecture document to `docs/ARCHITECTURE.md`.
 - Select the C4 views that explain the design. Write the diagrams in Mermaid. [C4 diagram guide](https://c4model.com/diagrams)
+
+### Technical Design Documents
+
+Write a Technical Design Document (TDD) for each important, critical, or complex component or subsystem. Write the TDD before you implement the component.
+
+- Create each TDD from the repository template. [SPEC.md](SPEC.md)
+- Save each TDD to `docs/specs/<component-name>.md`.
+- Describe the responsibility, the public contract, the data model, the key interactions, and the trade-offs the design accepts.
+- Record the rejected alternatives and the open questions.
+- Link each TDD to the Architecture Decision Records that justify its decisions.
+
+### Architecture Decision Records
+
+Write an Architecture Decision Record (ADR) for each significant architectural or technical decision about these components or subsystems.
+
+- Create each ADR from the repository template. [ADR.md](ADR.md)
+- Save each ADR to `docs/adr/<adr-name>.md`.
+- State the context, the decision, and the consequences. [ADR overview](https://adr.github.io/)
+- Give each ADR a status, such as proposed, accepted, or superseded. Keep a superseded ADR and link it to the ADR that replaces it.
 
 ### Implementation plans
 
@@ -74,6 +93,7 @@ Use a written plan in plan mode or when the work spans packages, changes a publi
 - Extend an existing relevant test before creating a new test suite.
 - Add regression coverage for fixes and meaningful tests for new behavior. Cover important failure paths.
 - Run targeted checks during development and before handoff. For a bug fix, run the regression test. For a documentation change, check affected links and diagrams.
+- Verify accessibility for UI changes: semantic markup, accessible names and labels, keyboard interaction, visible focus, and adequate contrast.
 - Run the project's full checks before committing. Use the documented formatting, lint, type-checking, and test commands that apply.
 - Never claim a check passed if it did not run. Disclose failures and limitations.
 - Review the final diff for unrelated changes, accidental API changes, security regressions, and unnecessary complexity.
@@ -89,4 +109,4 @@ Use a written plan in plan mode or when the work spans packages, changes a publi
 
 Language-specific rules, idioms, and toolchain setup live in separate files. Read the relevant file before working in that language.
 
-- [TypeScript](https://github.com/istaari/best-practices/blob/main/TYPESCRIPT.md)
+- [Rust](RUST.md)
