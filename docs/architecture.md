@@ -131,8 +131,11 @@ pilot/
 │   ├── coding-agent/
 │   └── providers/
 │       └── src/
-│           ├── ollama/
-│           └── codex/
+│           ├── ollama.ts
+│           ├── codex.ts
+│           ├── http.ts
+│           ├── protocol.ts
+│           └── index.ts
 └── docs/
     ├── architecture.md
     ├── adr/
@@ -155,7 +158,7 @@ A complete response contains assistant text, ordered tool calls, a stop reason, 
 | Ollama | Native `POST /api/chat` on a loopback server. | Assemble the streamed JSON records. Assign call IDs when necessary. Return tool messages in call order with their names. [Ollama API](https://docs.ollama.com/api/chat) · [Tool calls](https://docs.ollama.com/capabilities/tool-calling) |
 | OpenAI Codex | Responses API. | Use a model with tool support. Return `function_call_output` with the original `call_id`. Use `store: false`. Send required history, with encrypted reasoning items when required. [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) · [Tool calls](https://developers.openai.com/api/docs/guides/function-calling) |
 
-Map errors to shared categories for authentication, rate limit, transport, context limit, unsupported model, and protocol errors. The runtime controls retries.
+Map errors to shared categories for authentication, rate limit, transport, context limit, unsupported model, and protocol errors. The runtime controls retries. [Provider technical design](specs/providers.md)
 
 ### Coding tools
 

@@ -7,6 +7,8 @@
     "types": ["bun"],
     "noEmit": true,
     "strict": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true

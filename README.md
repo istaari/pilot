@@ -21,3 +21,5 @@ bun run check
 ```
 
 Use `bun run format` to format source and configuration files.
+
+Pull requests run the same checks on Linux with the Bun version from `package.json` and a frozen lockfile. ESLint checks workspace imports against the [package dependency diagram](docs/architecture.md#5-building-block-view). Use a package's public entry point when you import it from another workspace.

@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "format": "bun --bun prettier --write \"**/*.{ts,js,mjs,cjs,json,jsonc}\"",
-    "format:check": "bun --bun prettier --check \"**/*.{ts,js,mjs,cjs,json,jsonc}\"",
+    "format": "bun --bun prettier --write \"**/*.{ts,mts,cts,tsx,js,mjs,cjs,jsx,json,jsonc}\" && bun --bun eslint . --fix --fix-type layout",
+    "format:check": "bun --bun prettier --check \"**/*.{ts,mts,cts,tsx,js,mjs,cjs,jsx,json,jsonc}\"",
     "lint": "bun --bun eslint . --max-warnings 0",
     "typecheck": "bun --bun tsc",
     "test": "bun test",
@@ -16,8 +16,10 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.0.1",
     "@types/bun": "1.4.4",
     "eslint": "10.16.0",
+    "eslint-plugin-import-x": "4.19.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"

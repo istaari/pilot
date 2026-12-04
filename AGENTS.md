@@ -109,4 +109,4 @@ Use a written plan in plan mode or when the work spans packages, changes a publi
 
 Language-specific rules, idioms, and toolchain setup live in separate files. Read the relevant file before working in that language.
 
-- [Rust](RUST.md)
+- [Typescript](https://github.com/istaari/best-practices/blob/main/TYPESCRIPT.md)

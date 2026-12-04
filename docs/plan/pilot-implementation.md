@@ -52,41 +52,41 @@ Each task has a number, a list of prerequisites, and a verification step. Start 
 
 The runtime selects relevant conversation history and tool definitions. It waits for a complete tool call and sends its result back with the same call ID. Time, output, and retry limits bound the turn. Both CLI modes use the same runtime events.
 
-- [ ] **Task 4** Define the runtime interfaces and stream one turn with a fake provider.
+- [x] **Task 4** Define the runtime interfaces and stream one turn with a fake provider.
   - **Depends on** Task 3.
   - **Verify** that text and the final status reach the host.
 
-- [ ] **Task 5** Register tool schemas and execute complete tool calls in response order.
+- [x] **Task 5** Register tool schemas and execute complete tool calls in response order.
   - **Depends on** Task 4.
   - **Verify** that invalid arguments and partial tool calls produce no effects.
 
-- [ ] **Task 6** Check permissions and record tool starts and results.
+- [x] **Task 6** Check permissions and record tool starts and results.
   - **Depends on** Task 5.
   - **Verify** that denial or a failed start record prevents execution.
 
-- [ ] **Task 7** Bound the prompt context.
+- [x] **Task 7** Bound the prompt context.
   - **Depends on** Task 5.
   - **Verify** that old history can be dropped while the current input and pending tool exchanges fit.
 
-- [ ] **Task 8** Handle turn limits, cancellation, and retries.
+- [x] **Task 8** Handle turn limits, cancellation, and retries.
   - **Depends on** Task 5.
   - **Verify** that cancellation stops new calls and retries stop after response text appears.
 
 #### Connect model providers
 
-- [ ] **Task 9** Implement the Ollama stream adapter.
+- [x] **Task 9** Implement the Ollama stream adapter.
   - **Depends on** Task 5.
   - **Verify** a local fixture that emits text, requests a tool, and receives its result.
 
-- [ ] **Task 10** Implement the Codex Responses adapter.
+- [x] **Task 10** Implement the Codex Responses adapter.
   - **Depends on** Task 5.
   - **Verify** that a tool result uses the call ID from the streamed response.
 
-- [ ] **Task 11** Configure Codex endpoint authentication.
+- [x] **Task 11** Configure Codex endpoint authentication.
   - **Depends on** Task 10.
   - **Verify** `OPENAI_API_KEY` at the official endpoint and `api_key_env` at a custom endpoint. Exercise rejected cross-origin redirects and non-loopback HTTP connections.
 
-- [ ] **Task 12** Normalize provider errors.
+- [x] **Task 12** Normalize provider errors.
   - **Depends on** Tasks 9 and 10.
   - **Verify** that both adapters classify rate limits, malformed streams, and interrupted responses.
 
